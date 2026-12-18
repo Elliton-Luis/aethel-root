@@ -1390,7 +1390,7 @@ function renderExplorerProjects(folderId = currentExplorerFolder) {
         </div>
       </div>
       <div class="card-footer-cta">
-        <a href="${app.url}" target="_blank" rel="noopener" class="card-link-btn" title="Abrir em Nova Aba com controle total">🚀 Abrir Link ↗</a>
+        <a href="${app.url}" target="_blank" rel="noopener" class="card-link-btn" title="Abrir em Nova Aba com controle total">Abrir Link ↗</a>
         <button type="button" class="card-cta-btn" title="Abrir Caixinha de Opções">Opções / Testar ►</button>
       </div>
     `;
@@ -1422,7 +1422,7 @@ function renderExplorerProjects(folderId = currentExplorerFolder) {
             <div class="sidebar-showcase-pitch">${app.pitch}</div>
             <div style="font-size:11px; color:#1b5e20; font-weight:bold; margin-top:4px;">★ ${app.rating} (${app.tag})</div>
             <div style="display:flex; gap:6px; margin-top:8px;">
-              <a href="${app.url}" target="_blank" rel="noopener" class="card-link-btn" style="flex:1; justify-content:center; padding:6px 6px;">🚀 Abrir Link ↗</a>
+              <a href="${app.url}" target="_blank" rel="noopener" class="card-link-btn" style="flex:1; justify-content:center; padding:6px 6px;">Abrir Link ↗</a>
               <button type="button" class="sidebar-dialog-btn xp-btn" style="flex:1; padding:5px;">👁️ Opções</button>
             </div>
           </div>
