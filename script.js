@@ -1181,13 +1181,25 @@ function showBalloonNotification() {
 // --------------------------------------------------------------------------
 // 5. Renderização dos Aplicativos (Desktop & Explorer)
 // --------------------------------------------------------------------------
+const APP_FAVICONS = {
+  "blog-aletheia": "https://blog-aletheia.vercel.app/favicon.svg",
+  "catedra-sacra": "https://catedra-sacra.vercel.app/assets/icon.svg",
+  "anima-puritas": "https://anima-puritas.vercel.app/assets/icons/icon-192.png",
+  "leitura-tau": "https://leitura-tau.vercel.app/assets/icons/icon-192.svg",
+  "oratio-rosarii": "https://oratio-rosarii.vercel.app/assets/icons/icon-192.png",
+  "epifania-notas": "https://epifania-notas.vercel.app/assets/icons/icon.svg",
+  "compasso-money": "https://compasso-money.vercel.app/icon.svg",
+  "momento-vita": "https://momento-vita.vercel.app/icons/icon.svg",
+  "evo-quest": "https://evo-quest.vercel.app/img/icons/icon-192.png",
+  "exercitium": "https://exercitium.vercel.app/img/logo/logo.jpeg",
+  "codice-quiz": "https://codice-quiz.vercel.app/img/cruz.jpg",
+  "orbee": "https://orbee-chat.vercel.app/orbee-logo.svg",
+  "manda-os": "https://manda-os.vercel.app/favicon.ico?favicon.38folom4sz_yx.ico",
+  "catedral-fatima": "https://catedral-fatima.vercel.app/icons/icon-192.png"
+};
+
 function getAppFaviconUrl(app) {
-  try {
-    const hostname = new URL(app.url).hostname;
-    return `https://www.google.com/s2/favicons?domain=${encodeURIComponent(hostname)}&sz=64`;
-  } catch {
-    return "";
-  }
+  return APP_FAVICONS[app.id] || "";
 }
 
 function createAppIconHtml(app, className = "app-favicon-img", size = 30) {
