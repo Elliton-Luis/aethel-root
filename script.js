@@ -1181,6 +1181,35 @@ function showBalloonNotification() {
 // --------------------------------------------------------------------------
 // 5. Renderização dos Aplicativos (Desktop & Explorer)
 // --------------------------------------------------------------------------
+function getAppFaviconUrl(app) {
+  try {
+    const hostname = new URL(app.url).hostname;
+    return `https://www.google.com/s2/favicons?domain=${encodeURIComponent(hostname)}&sz=64`;
+  } catch {
+    return "";
+  }
+}
+
+function createAppIconHtml(app, className = "app-favicon-img", size = 30) {
+  const faviconUrl = getAppFaviconUrl(app);
+  if (!faviconUrl) {
+    return `<span class="proj-icon-glyph">${app.icon}</span>`;
+  }
+  return `
+    <img
+      src="${faviconUrl}"
+      alt="${app.title}"
+      class="${className}"
+      width="${size}"
+      height="${size}"
+      loading="lazy"
+      decoding="async"
+      onerror="this.style.display='none'; if (this.nextElementSibling) this.nextElementSibling.style.display='inline-flex';"
+    >
+    <span class="proj-icon-glyph app-favicon-fallback" style="display:none;">${app.icon}</span>
+  `;
+}
+
 function createFolderGraphicHtml(emoji, size = 42) {
   return `
     <div class="xp-folder-graphic" style="width:${size}px;height:${size}px;">
@@ -1381,7 +1410,7 @@ function renderExplorerProjects(folderId = currentExplorerFolder) {
       </div>
       <div class="card-main-content">
         <div class="proj-icon-wrapper">
-          <span class="proj-icon-glyph">${app.icon}</span>
+          ${createAppIconHtml(app, "app-favicon-img", 30)}
         </div>
         <div class="proj-info">
           <div class="proj-title">${app.title}</div>
@@ -1416,7 +1445,7 @@ function renderExplorerProjects(folderId = currentExplorerFolder) {
       if (hoverInfo) {
         hoverInfo.innerHTML = `
           <div class="sidebar-showcase">
-            <div class="sidebar-showcase-icon">${app.icon}</div>
+            <div class="sidebar-showcase-icon">${createAppIconHtml(app, "app-favicon-img", 36)}</div>
             <div class="sidebar-showcase-title">${app.title}</div>
             <div class="sidebar-showcase-slogan">"${app.slogan}"</div>
             <div class="sidebar-showcase-pitch">${app.pitch}</div>
@@ -1475,7 +1504,7 @@ function renderStartMenuPrograms() {
   APPS.forEach(app => {
     const item = document.createElement("div");
     item.className = "sub-prog-item";
-    item.innerHTML = `<span>${app.icon}</span><span>${app.title}</span>`;
+    item.innerHTML = `<span class="sub-prog-icon">${createAppIconHtml(app, "app-favicon-img app-favicon-sm", 18)}</span><span>${app.title}</span>`;
     item.addEventListener("click", () => {
       launchApp(app);
       document.getElementById("start-menu")?.classList.add("hidden");
@@ -1525,8 +1554,8 @@ function launchApp(app) {
   const bannerName = document.getElementById("embedded-banner-name");
 
   if (titleEl) titleEl.textContent = `Executar: ${app.title} (${app.exe})`;
-  if (iconEl) iconEl.textContent = app.icon;
-  if (badgeIcon) badgeIcon.textContent = app.icon;
+  if (iconEl) iconEl.innerHTML = createAppIconHtml(app, "app-favicon-img", 38);
+  if (badgeIcon) badgeIcon.innerHTML = createAppIconHtml(app, "app-favicon-img app-favicon-sm", 18);
   if (appNameEl) appNameEl.textContent = app.title;
   if (sloganEl) sloganEl.textContent = `"${app.slogan}"`;
   if (badgeEl) badgeEl.textContent = app.badge;
