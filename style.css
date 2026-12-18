@@ -62,9 +62,147 @@ html, body {
   height: 100%;
   overflow: hidden;
   font-family: var(--font-xp);
-  font-size: 11px;
+  font-size: 13px;
+  line-height: 1.4;
   color: var(--xp-text);
   background-color: #004e98;
+}
+
+/* --------------------------------------------------------------------------
+   Tela de Boot Estilo Windows XP (Aethel OS)
+   -------------------------------------------------------------------------- */
+.xp-boot-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: radial-gradient(circle at 50% 42%, #0d1526 0%, #000000 70%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-family: var(--font-xp);
+  transition: opacity 0.35s ease;
+  cursor: progress;
+}
+
+.xp-boot-screen.boot-fade-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.xp-boot-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 34px;
+  animation: xpBootAppear 0.35s ease-out;
+}
+
+@keyframes xpBootAppear {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.xp-boot-brand {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.xp-boot-logo svg {
+  filter: drop-shadow(0 0 18px rgba(0, 140, 255, 0.55));
+}
+
+.xp-boot-titles {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+
+.xp-boot-vendor {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: #a8c7fa;
+  margin-bottom: 2px;
+}
+
+.xp-boot-name {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.xp-boot-aethel {
+  font-size: 46px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  text-shadow: 0 2px 14px rgba(255, 255, 255, 0.25);
+}
+
+.xp-boot-os {
+  font-size: 20px;
+  font-weight: 800;
+  color: #ff8c1a;
+  margin-top: 6px;
+  text-shadow: 0 0 10px rgba(255, 140, 26, 0.6);
+}
+
+.xp-boot-edition {
+  font-size: 13px;
+  color: #cbd5e1;
+  margin-top: 4px;
+  letter-spacing: 0.04em;
+}
+
+.xp-boot-bar-track {
+  width: 210px;
+  height: 16px;
+  border: 2px solid #7f8c9d;
+  border-radius: 5px;
+  background: #05070c;
+  padding: 2px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.9), 0 0 10px rgba(56, 139, 255, 0.2);
+}
+
+.xp-boot-bar-runner {
+  display: flex;
+  gap: 3px;
+  position: absolute;
+  top: 2px;
+  left: -46px;
+  height: 8px;
+  animation: xpBootSlide 0.85s linear infinite;
+}
+
+.xp-boot-bar-runner span {
+  width: 11px;
+  height: 8px;
+  border-radius: 1px;
+  background: linear-gradient(to bottom, #93c5fd 0%, #3b82f6 50%, #1d4ed8 100%);
+  box-shadow: 0 0 6px rgba(59, 130, 246, 0.85);
+}
+
+@keyframes xpBootSlide {
+  0% { left: -46px; }
+  100% { left: 212px; }
+}
+
+.xp-boot-footer {
+  position: absolute;
+  bottom: 24px;
+  font-size: 12px;
+  color: #64748b;
+  letter-spacing: 0.04em;
 }
 
 /* --------------------------------------------------------------------------
@@ -376,18 +514,23 @@ html, body {
 }
 
 .icon-label {
-  margin-top: 4px;
-  font-size: 11px;
+  margin-top: 5px;
+  font-size: 12px;
   color: #ffffff;
-  font-weight: 500;
-  text-shadow: 1px 1px 2px #000000, -1px -1px 2px #000000, 1px -1px 2px #000000, -1px 1px 2px #000000;
-  line-height: 1.15;
+  font-weight: 600;
+  text-shadow: 1px 1px 3px #000000, -1px -1px 2px #000000, 1px -1px 2px #000000, -1px 1px 2px #000000;
+  line-height: 1.25;
   word-break: break-word;
-  max-width: 74px;
+  max-width: 84px;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
+}
+
+.folder-desktop-icon {
+  background: linear-gradient(135deg, #fff8dc 0%, #f4c974 100%) !important;
+  border-color: #d4882a !important;
 }
 
 /* --------------------------------------------------------------------------
@@ -591,7 +734,7 @@ html, body {
 .titlebar-title {
   color: #ffffff;
   font-weight: bold;
-  font-size: 12px;
+  font-size: 13px;
   letter-spacing: 0.02em;
   text-shadow: 1px 1px 2px #001f5c;
   white-space: nowrap;
@@ -649,15 +792,15 @@ html, body {
 }
 
 .window-statusbar {
-  height: 22px;
+  height: 24px;
   background: #ebe7d6;
   border-top: 1px solid #d0ccb9;
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 0 10px;
-  font-size: 11px;
-  color: #444444;
+  font-size: 12px;
+  color: #2c2c2c;
   box-shadow: inset 0 1px 0 #ffffff;
 }
 
@@ -669,8 +812,8 @@ html, body {
   border-bottom: 1px solid #d0ccb9;
   display: flex;
   gap: 12px;
-  padding: 3px 10px;
-  font-size: 11px;
+  padding: 4px 10px;
+  font-size: 12px;
 }
 
 .explorer-menubar span {
@@ -702,8 +845,8 @@ html, body {
 .tool-btn {
   background: transparent;
   border: 1px solid transparent;
-  padding: 2px 6px;
-  font-size: 11px;
+  padding: 3px 8px;
+  font-size: 12px;
   font-family: var(--font-xp);
   cursor: pointer;
   border-radius: 3px;
@@ -740,8 +883,9 @@ html, body {
 }
 
 .addr-label {
-  font-size: 11px;
-  color: #444;
+  font-size: 12px;
+  color: #2c2c2c;
+  font-weight: 500;
 }
 
 .addr-input-box {
@@ -749,17 +893,17 @@ html, body {
   background: #ffffff;
   border: 1px solid;
   border-color: #7f9db9 #b0aba0 #b0aba0 #7f9db9;
-  height: 22px;
+  height: 24px;
   display: flex;
   align-items: center;
-  padding: 0 6px;
+  padding: 0 8px;
   gap: 6px;
   box-shadow: inset 1px 1px 2px rgba(0, 0, 0, 0.1);
 }
 
 .addr-text {
-  font-size: 11px;
-  color: #000;
+  font-size: 12px;
+  color: #111111;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -780,7 +924,7 @@ html, body {
 }
 
 .explorer-sidebar {
-  width: 170px;
+  width: 205px;
   background: linear-gradient(to bottom, #7a96df 0%, #637fd6 100%);
   padding: 10px;
   display: flex;
@@ -788,6 +932,7 @@ html, body {
   gap: 12px;
   border-right: 1px solid #4058b5;
   color: #213567;
+  overflow-y: auto;
 }
 
 .sidebar-box {
@@ -802,36 +947,46 @@ html, body {
   background: linear-gradient(to right, #215dc6 0%, #3f8cf3 100%);
   color: #ffffff;
   font-weight: bold;
-  padding: 4px 8px;
-  font-size: 11px;
+  padding: 5px 10px;
+  font-size: 12px;
   text-shadow: 1px 1px 1px #0e3477;
 }
 
 .sidebar-links {
   list-style: none;
-  padding: 6px 8px;
-  font-size: 11px;
+  padding: 8px 10px;
+  font-size: 12px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
 }
 
 .sidebar-links a {
   color: #0c439c;
   text-decoration: none;
   display: block;
+  padding: 2px 4px;
+  border-radius: 3px;
+  line-height: 1.3;
 }
 
 .sidebar-links a:hover {
   text-decoration: underline;
   color: #002266;
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.sidebar-links a.active-folder-link {
+  font-weight: bold;
+  color: #002266;
+  background: rgba(255, 255, 255, 0.7);
 }
 
 .sidebar-info {
-  padding: 8px;
-  font-size: 11px;
-  line-height: 1.4;
-  color: #333;
+  padding: 10px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #222222;
 }
 
 .explorer-main {
@@ -874,26 +1029,52 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 9px;
+  font-size: 11px;
   border-bottom: 1px solid #e1ebf7;
-  padding-bottom: 4px;
+  padding-bottom: 5px;
 }
 
 .card-badge {
   background: linear-gradient(to right, #fffae6 0%, #fff0b3 100%);
   border: 1px solid #ffd166;
-  color: #995c00;
+  color: #854d0e;
   font-weight: bold;
-  padding: 1px 6px;
+  padding: 2px 7px;
   border-radius: 3px;
-  font-size: 9px;
+  font-size: 11px;
 }
 
 .card-rating {
-  color: #ff9900;
+  color: #d97706;
   font-weight: bold;
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.02em;
+}
+
+.folder-count-pill {
+  background: #e0edff;
+  border: 1px solid #9fc1ea;
+  color: #003399;
+  font-weight: bold;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+
+.folder-card-retro {
+  background: linear-gradient(to bottom, #fffdf5 0%, #fdf3d7 100%);
+  border-color: #e2b86b;
+}
+
+.folder-card-retro:hover {
+  border-color: #c98a1e;
+  background: linear-gradient(to bottom, #ffffff 0%, #faecc4 100%);
+  box-shadow: inset 0 0 0 1px #d99b26;
+}
+
+.folder-icon-wrapper {
+  background: linear-gradient(135deg, #fff8dc 0%, #f4c974 100%);
+  border-color: #d49b38;
 }
 
 .card-main-content {
@@ -925,24 +1106,24 @@ html, body {
 }
 
 .proj-title {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: bold;
   color: #003399;
-  margin-bottom: 2px;
+  margin-bottom: 3px;
 }
 
 .proj-slogan {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
-  color: #1b5e20;
-  line-height: 1.25;
+  color: #14532d;
+  line-height: 1.35;
   margin-bottom: 4px;
 }
 
 .proj-pitch {
-  font-size: 10px;
-  color: #444444;
-  line-height: 1.35;
+  font-size: 12px;
+  color: #2b2b2b;
+  line-height: 1.45;
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
@@ -961,14 +1142,14 @@ html, body {
   background: linear-gradient(to bottom, #39b54a 0%, #2e963c 50%, #237830 100%);
   border: 1px solid #1a5c24;
   color: #ffffff !important;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: bold;
-  padding: 3px 8px;
+  padding: 5px 10px;
   border-radius: 3px;
   text-decoration: none !important;
   display: inline-flex;
   align-items: center;
-  gap: 3px;
+  gap: 4px;
   box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), 0 1px 2px rgba(0,0,0,0.15);
 }
 
@@ -980,9 +1161,9 @@ html, body {
   background: linear-gradient(to bottom, #ffffff 0%, #ece9d8 100%);
   border: 1px solid #0055ea;
   color: #003399;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: bold;
-  padding: 3px 8px;
+  padding: 5px 10px;
   border-radius: 3px;
   cursor: pointer;
   box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgba(0,0,0,0.1);
@@ -1006,26 +1187,26 @@ html, body {
 }
 
 .sidebar-showcase-title {
-  font-size: 12px;
+  font-size: 14px;
   font-weight: bold;
   color: #003399;
   text-align: center;
 }
 
 .sidebar-showcase-slogan {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: bold;
-  color: #1b5e20;
-  line-height: 1.3;
+  color: #14532d;
+  line-height: 1.35;
   text-align: center;
 }
 
 .sidebar-showcase-pitch {
-  font-size: 10px;
-  color: #333;
-  line-height: 1.4;
+  font-size: 12px;
+  color: #222222;
+  line-height: 1.45;
   background: #ffffff;
-  padding: 6px;
+  padding: 8px;
   border: 1px solid #bfd3eb;
   border-radius: 3px;
 }
@@ -1719,23 +1900,23 @@ html, body {
   padding: 0 6px;
   font-weight: bold;
   color: #003399;
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .retro-desc {
-  font-size: 11px;
-  line-height: 1.45;
-  color: #222;
-  margin-bottom: 8px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #1a1a1a;
+  margin-bottom: 10px;
 }
 
 .retro-status-row {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 11px;
-  color: #1b5e20;
-  font-weight: 500;
+  font-size: 12px;
+  color: #14532d;
+  font-weight: 600;
 }
 
 .status-indicator {
@@ -1750,8 +1931,8 @@ html, body {
 
 .retro-contact-list {
   list-style: none;
-  font-size: 11px;
-  line-height: 1.6;
+  font-size: 12px;
+  line-height: 1.65;
 }
 
 .retro-contact-list a {
@@ -1763,7 +1944,7 @@ html, body {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .spec-label {
@@ -1780,9 +1961,9 @@ html, body {
 
 .xp-btn {
   min-width: 80px;
-  padding: 4px 14px;
+  padding: 5px 14px;
   font-family: var(--font-xp);
-  font-size: 11px;
+  font-size: 12px;
   border: 1px solid;
   border-color: #003c74;
   border-radius: 3px;

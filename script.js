@@ -4,7 +4,7 @@
  * ==========================================================================
  */
 
-// 1. Catálogo Completo dos 21 Aplicativos
+// 1. Catálogo Completo dos 28 Aplicativos
 const APPS = [
   {
     id: "blog-aletheia",
@@ -278,13 +278,158 @@ const APPS = [
     tag: "Futebol & Multiplayer",
     icon: "⚽",
     color: "#2a9d8f"
+  },
+  {
+    id: "orbee",
+    title: "Orbee",
+    exe: "orbee.exe",
+    url: "https://orbee-chat.vercel.app/",
+    slogan: "Chamadas P2P leves, gratuitas e sem limite de tempo",
+    pitch: "Chamadas de áudio, vídeo e compartilhamento de tela via WebRTC P2P Mesh com chat efêmero e aprovação por passe local.",
+    badge: "🎙️ WebRTC P2P",
+    rating: "5.0 ★★★★★",
+    tag: "Comunicação & Áudio/Vídeo",
+    icon: "🛸",
+    color: "#3a86ff"
+  },
+  {
+    id: "manda-os",
+    title: "mandaOS",
+    exe: "mandaos.exe",
+    url: "https://manda-os.vercel.app/",
+    slogan: "Ordens de Serviço rápidas com envio direto no WhatsApp",
+    pitch: "Sistema multi-tenant e low-cost para emissão e gestão de OS com link público em tempo real e verificação criptográfica HMAC.",
+    badge: "🧾 Gestão & OS",
+    rating: "5.0 ★★★★★",
+    tag: "Negócios & Produtividade",
+    icon: "🧾",
+    color: "#2a9d8f"
+  },
+  {
+    id: "vidracaria",
+    title: "Vidraçaria",
+    exe: "vidracaria.exe",
+    url: "https://vidracaria-liart.vercel.app/",
+    slogan: "Orçamento, PDV, estoque e financeiro em um só lugar",
+    pitch: "Sistema web offline-first para gestão completa de vidraçaria, com cálculo de área real, vendas e fluxo de caixa local.",
+    badge: "🪟 Offline-First",
+    rating: "4.9 ★★★★★",
+    tag: "ERP & Comércio",
+    icon: "🪟",
+    color: "#00b4d8"
+  },
+  {
+    id: "doceria",
+    title: "Doceria",
+    exe: "doceria.exe",
+    url: "https://doceria-gold.vercel.app/",
+    slogan: "Precificação exata, metas e escala para sua produção",
+    pitch: "Sistema simples e direto de precificação, controle de custos, definição de metas e escala comercial para docerias.",
+    badge: "🍰 Gestão & Custos",
+    rating: "4.9 ★★★★★",
+    tag: "Finanças & Negócios",
+    icon: "🍰",
+    color: "#f72585"
+  },
+  {
+    id: "atlas",
+    title: "ATLAS",
+    exe: "atlas.exe",
+    url: "https://a-t-l-a-s.vercel.app/",
+    slogan: "Assistente executivo e socrático operado via Telegram",
+    pitch: "Assistente pessoal de organização em Go que transforma atividades, hábitos e estudos em passos práticos com agenda e checklist.",
+    badge: "🤖 Assistente Go",
+    rating: "5.0 ★★★★★",
+    tag: "Automação & Organização",
+    icon: "🧭",
+    color: "#4361ee"
+  },
+  {
+    id: "catedral-fatima",
+    title: "Catedral N. Sra. de Fátima",
+    exe: "catedral.exe",
+    url: "https://catedral-fatima.vercel.app/",
+    slogan: "Horários de missas, confissões e avisos em tempo real",
+    pitch: "Central de informações da Catedral Nossa Senhora de Fátima (Paulo Afonso - BA) com calendário paroquial, mural e PWA offline.",
+    badge: "⛪ Central Paroquial",
+    rating: "5.0 ★★★★★",
+    tag: "Comunidade & Informação",
+    icon: "⛪",
+    color: "#b08968"
+  },
+  {
+    id: "velurio",
+    title: "Velúrio",
+    exe: "velurio.exe",
+    url: "https://velurio.vercel.app/",
+    slogan: "Sobreviva à noite e proteja a casa antes que ela entre",
+    pitch: "Protótipo de terror e sobrevivência em primeira pessoa com visual retrô 3D em Three.js, coleta de recursos e barricadas.",
+    badge: "🌲 Terror Retrô 3D",
+    rating: "5.0 ★★★★★",
+    tag: "Survival & Three.js",
+    icon: "🔦",
+    color: "#6d597a"
   }
 ];
+
+const APP_FOLDERS = [
+  {
+    id: "jogos",
+    name: "Jogos",
+    icon: "🎮",
+    description: "Estratégia, RPG, arena multiplayer, ação e terror retrô 3D.",
+    appIds: [
+      "rex-mundi", "eclesia-rpg", "fps-game", "chaos-democracy",
+      "caos-democracy", "potato-game", "stick-game", "sif-fight",
+      "fut-sif", "velurio"
+    ]
+  },
+  {
+    id: "espiritualidade",
+    name: "Espiritualidade & Filosofia",
+    icon: "🕯️",
+    description: "Ensaios filosóficos, teologia patrística, oração e vida paroquial.",
+    appIds: [
+      "blog-aletheia", "catedra-sacra", "anima-puritas",
+      "leitura-tau", "oratio-rosarii", "catedral-fatima"
+    ]
+  },
+  {
+    id: "produtividade",
+    name: "Produtividade & Negócios",
+    icon: "💼",
+    description: "Comunicação P2P, OS, gestão comercial, finanças e automação.",
+    appIds: [
+      "orbee", "manda-os", "vidracaria", "doceria",
+      "atlas", "epifania-notas", "compasso-money", "momento-vita"
+    ]
+  },
+  {
+    id: "educacao",
+    name: "Educação, Hábitos & Quiz",
+    icon: "📚",
+    description: "Gamificação de metas, treinos, desafios intelectuais e curadoria.",
+    appIds: [
+      "evo-quest", "exercitium", "codice-quiz", "estuda-links"
+    ]
+  }
+];
+
+let currentExplorerFolder = "root";
+
+function getAppsInFolder(folderId) {
+  if (folderId === "all") return APPS;
+  const folder = APP_FOLDERS.find(f => f.id === folderId);
+  if (!folder) return [];
+  return folder.appIds
+    .map(id => APPS.find(a => a.id === id))
+    .filter(Boolean);
+}
 
 const PROFILE = {
   name: "Aethel",
   title: "Desenvolvedor & Criador de Sistemas",
-  bio: "Projetos, ensaios & criações focadas em interfaces autônomas, exploração cognitiva e computação artesanal.",
+  bio: "Cofre de todos os Aplicativos publicados desenvolvidos por Elliton-Luis emulando um Windows XP e uma estética retrô, aproveite",
   github: "https://github.com/Elliton-Luis"
 };
 
@@ -926,12 +1071,30 @@ function initPageVisibility() {
   });
 }
 
+function runXpBootScreen() {
+  const boot = document.getElementById("xp-boot-screen");
+  if (!boot) return;
+
+  let dismissed = false;
+  const dismiss = () => {
+    if (dismissed) return;
+    dismissed = true;
+    boot.classList.add("boot-fade-out");
+    setTimeout(() => boot.remove(), 360);
+  };
+
+  setTimeout(dismiss, 1450);
+  boot.addEventListener("click", dismiss, { once: true });
+}
+
 // --------------------------------------------------------------------------
 // 4. Inicialização Principal do Sistema
 // --------------------------------------------------------------------------
 document.addEventListener("DOMContentLoaded", () => {
+  runXpBootScreen();
   renderDesktopApps();
-  renderExplorerProjects();
+  renderExplorerProjects("root");
+  initExplorerNavigation();
   renderStartMenuPrograms();
   initWindowsManager();
   initDesktopIcons();
@@ -1023,50 +1186,179 @@ function renderDesktopApps() {
   if (!container) return;
   container.innerHTML = "";
 
-  APPS.forEach(app => {
+  APP_FOLDERS.forEach(folder => {
+    const appsCount = getAppsInFolder(folder.id).length;
     const iconEl = document.createElement("div");
     iconEl.className = "desktop-icon";
     iconEl.tabIndex = 0;
-    iconEl.dataset.appId = app.id;
-    iconEl.title = `${app.title} - ${app.slogan}\n${app.pitch}`;
+    iconEl.dataset.folderId = folder.id;
+    iconEl.title = `${folder.name} (${appsCount} apps)\n${folder.description}`;
 
     iconEl.innerHTML = `
-      <div class="icon-graphic has-shortcut">
-        <div class="app-badge-icon" style="background: linear-gradient(135deg, #ffffff 0%, #edf2f7 100%);">
-          <span>${app.icon}</span>
+      <div class="icon-graphic">
+        <div class="app-badge-icon folder-desktop-icon">
+          <span>${folder.icon}</span>
         </div>
       </div>
-      <span class="icon-label">${app.title}</span>
+      <span class="icon-label">${folder.name}</span>
     `;
+
+    const openFolder = () => {
+      openExplorerFolder(folder.id);
+    };
 
     iconEl.addEventListener("click", () => {
       document.querySelectorAll(".desktop-icon").forEach(i => i.classList.remove("selected"));
       iconEl.classList.add("selected");
       playRetroSound("click");
       if (window.innerWidth <= 768) {
-        launchApp(app);
+        openFolder();
       }
     });
 
-    iconEl.addEventListener("dblclick", () => launchApp(app));
+    iconEl.addEventListener("dblclick", openFolder);
     iconEl.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") launchApp(app);
+      if (e.key === "Enter") openFolder();
     });
 
     container.appendChild(iconEl);
   });
 }
 
-function renderExplorerProjects() {
+function openExplorerFolder(folderId) {
+  currentExplorerFolder = folderId || "root";
+  renderExplorerProjects(currentExplorerFolder);
+  if (typeof window.openWindow === "function") {
+    window.openWindow("win-projects");
+  }
+}
+
+function renderExplorerSidebar() {
+  const sidebarLinks = document.getElementById("sidebar-category-links");
+  if (!sidebarLinks) return;
+
+  sidebarLinks.innerHTML = `
+    <li><a href="#" id="view-folders-btn" class="${currentExplorerFolder === "root" ? "active-folder-link" : ""}">📁 Todas as Pastas (${APP_FOLDERS.length})</a></li>
+    <li><a href="#" id="filter-all-btn" class="${currentExplorerFolder === "all" ? "active-folder-link" : ""}">🗂️ Exibir Todos (${APPS.length})</a></li>
+    ${APP_FOLDERS.map(f => `
+      <li><a href="#" data-folder-nav="${f.id}" class="${currentExplorerFolder === f.id ? "active-folder-link" : ""}">${f.icon} ${f.name} (${getAppsInFolder(f.id).length})</a></li>
+    `).join("")}
+  `;
+
+  sidebarLinks.querySelector("#view-folders-btn")?.addEventListener("click", (e) => {
+    e.preventDefault();
+    playRetroSound("click");
+    renderExplorerProjects("root");
+  });
+
+  sidebarLinks.querySelector("#filter-all-btn")?.addEventListener("click", (e) => {
+    e.preventDefault();
+    playRetroSound("click");
+    renderExplorerProjects("all");
+  });
+
+  sidebarLinks.querySelectorAll("[data-folder-nav]").forEach(link => {
+    link.addEventListener("click", (e) => {
+      e.preventDefault();
+      playRetroSound("click");
+      renderExplorerProjects(link.dataset.folderNav);
+    });
+  });
+}
+
+function renderExplorerProjects(folderId = currentExplorerFolder) {
+  currentExplorerFolder = folderId || "root";
   const container = document.getElementById("projects-list-retro");
   const countStatus = document.getElementById("projects-count-status");
   const hoverInfo = document.getElementById("project-hover-info");
+  const addrText = document.getElementById("explorer-addr-text");
+  const addrIcon = document.getElementById("explorer-addr-icon");
+  const backBtn = document.getElementById("explorer-back-btn");
+  const upBtn = document.getElementById("explorer-up-btn");
   if (!container) return;
 
   container.innerHTML = "";
-  if (countStatus) countStatus.textContent = `${APPS.length} aplicativos disponíveis`;
+  renderExplorerSidebar();
 
-  APPS.forEach(app => {
+  const isRoot = currentExplorerFolder === "root";
+  if (backBtn) backBtn.disabled = isRoot;
+  if (upBtn) upBtn.disabled = isRoot;
+
+  if (isRoot) {
+    if (addrIcon) addrIcon.textContent = "📁";
+    if (addrText) addrText.textContent = "C:\\Arquivos de Programas\\Aethel";
+    if (countStatus) countStatus.textContent = `${APP_FOLDERS.length} pastas • ${APPS.length} aplicativos`;
+    if (hoverInfo) hoverInfo.textContent = "Abra uma pasta para explorar os aplicativos por categoria.";
+
+    APP_FOLDERS.forEach(folder => {
+      const folderApps = getAppsInFolder(folder.id);
+      const card = document.createElement("div");
+      card.className = "project-card-retro folder-card-retro";
+      card.tabIndex = 0;
+
+      card.innerHTML = `
+        <div class="card-top-bar">
+          <span class="card-badge">📁 Pasta do Sistema</span>
+          <span class="folder-count-pill">${folderApps.length} apps</span>
+        </div>
+        <div class="card-main-content">
+          <div class="proj-icon-wrapper folder-icon-wrapper">
+            <span class="proj-icon-glyph">${folder.icon}</span>
+          </div>
+          <div class="proj-info">
+            <div class="proj-title">${folder.name}</div>
+            <div class="proj-pitch">${folder.description}</div>
+          </div>
+        </div>
+        <div class="card-footer-cta">
+          <button type="button" class="card-cta-btn">Abrir Pasta ►</button>
+        </div>
+      `;
+
+      const openThisFolder = () => {
+        playRetroSound("click");
+        renderExplorerProjects(folder.id);
+      };
+
+      card.addEventListener("mouseenter", () => {
+        if (hoverInfo) {
+          hoverInfo.innerHTML = `
+            <div class="sidebar-showcase">
+              <div class="sidebar-showcase-icon">${folder.icon}</div>
+              <div class="sidebar-showcase-title">${folder.name}</div>
+              <div class="sidebar-showcase-pitch">${folder.description}</div>
+              <div style="font-size:11px; color:#003399; font-weight:bold; margin-top:4px; text-align:center;">${folderApps.length} aplicativos nesta pasta</div>
+            </div>
+          `;
+        }
+      });
+
+      card.addEventListener("click", openThisFolder);
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") openThisFolder();
+      });
+
+      container.appendChild(card);
+    });
+    return;
+  }
+
+  const activeFolder = APP_FOLDERS.find(f => f.id === currentExplorerFolder);
+  const appsToRender = getAppsInFolder(currentExplorerFolder);
+
+  if (addrIcon) addrIcon.textContent = activeFolder ? activeFolder.icon : "🗂️";
+  if (addrText) {
+    addrText.textContent = activeFolder
+      ? `C:\\Arquivos de Programas\\Aethel\\${activeFolder.name}`
+      : "C:\\Arquivos de Programas\\Aethel\\Todos os Aplicativos";
+  }
+  if (countStatus) {
+    countStatus.textContent = activeFolder
+      ? `${appsToRender.length} aplicativos em ${activeFolder.name}`
+      : `${appsToRender.length} aplicativos disponíveis`;
+  }
+
+  appsToRender.forEach(app => {
     const card = document.createElement("div");
     card.className = "project-card-retro";
     card.tabIndex = 0;
@@ -1092,7 +1384,6 @@ function renderExplorerProjects() {
       </div>
     `;
 
-    // Botão direto para nova aba não dispara a caixinha
     const linkBtn = card.querySelector(".card-link-btn");
     if (linkBtn) {
       linkBtn.addEventListener("click", (e) => {
@@ -1118,10 +1409,10 @@ function renderExplorerProjects() {
             <div class="sidebar-showcase-title">${app.title}</div>
             <div class="sidebar-showcase-slogan">"${app.slogan}"</div>
             <div class="sidebar-showcase-pitch">${app.pitch}</div>
-            <div style="font-size:9px; color:#2e7d32; font-weight:bold; margin-top:2px;">★ ${app.rating} (${app.tag})</div>
-            <div style="display:flex; gap:4px; margin-top:8px;">
-              <a href="${app.url}" target="_blank" rel="noopener" class="card-link-btn" style="flex:1; justify-content:center; padding:5px 4px;">🚀 Abrir Link ↗</a>
-              <button type="button" class="sidebar-dialog-btn xp-btn" style="flex:1; padding:4px;">👁️ Opções</button>
+            <div style="font-size:11px; color:#1b5e20; font-weight:bold; margin-top:4px;">★ ${app.rating} (${app.tag})</div>
+            <div style="display:flex; gap:6px; margin-top:8px;">
+              <a href="${app.url}" target="_blank" rel="noopener" class="card-link-btn" style="flex:1; justify-content:center; padding:6px 6px;">🚀 Abrir Link ↗</a>
+              <button type="button" class="sidebar-dialog-btn xp-btn" style="flex:1; padding:5px;">👁️ Opções</button>
             </div>
           </div>
         `;
@@ -1140,13 +1431,26 @@ function renderExplorerProjects() {
 
     container.appendChild(card);
   });
+}
 
-  const filterAllBtn = document.getElementById("filter-all-btn");
-  if (filterAllBtn) {
-    filterAllBtn.addEventListener("click", (e) => {
-      e.preventDefault();
-      renderExplorerProjects();
+function initExplorerNavigation() {
+  const backBtn = document.getElementById("explorer-back-btn");
+  const upBtn = document.getElementById("explorer-up-btn");
+  const refreshBtn = document.getElementById("btn-refresh-explorer");
+
+  const goRoot = () => {
+    if (currentExplorerFolder !== "root") {
       playRetroSound("click");
+      renderExplorerProjects("root");
+    }
+  };
+
+  if (backBtn) backBtn.addEventListener("click", goRoot);
+  if (upBtn) upBtn.addEventListener("click", goRoot);
+  if (refreshBtn) {
+    refreshBtn.addEventListener("click", () => {
+      playRetroSound("click");
+      renderExplorerProjects(currentExplorerFolder);
     });
   }
 }
@@ -2163,8 +2467,8 @@ function initTerminal() {
   const COMMANDS = {
     help: () => `Comandos do Aethel OS:
   <span class="term-highlight">help</span>          - Exibe esta mensagem
-  <span class="term-highlight">ls</span>            - Lista os 14 executáveis (.exe)
-  <span class="term-highlight">projects</span>      - Lista os 14 apps com links
+  <span class="term-highlight">ls</span>            - Lista os 28 executáveis (.exe)
+  <span class="term-highlight">projects</span>      - Lista os 28 apps com links
   <span class="term-highlight">open &lt;id&gt;</span>      - Abre app pelo ID ou nome
   <span class="term-highlight">music [pause|play]</span> - Controla o som 8-bit
   <span class="term-highlight">notepad</span>       - Abre o Bloco de Notas
