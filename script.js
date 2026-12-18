@@ -1181,6 +1181,19 @@ function showBalloonNotification() {
 // --------------------------------------------------------------------------
 // 5. Renderização dos Aplicativos (Desktop & Explorer)
 // --------------------------------------------------------------------------
+function createFolderGraphicHtml(emoji, size = 42) {
+  return `
+    <div class="xp-folder-graphic" style="width:${size}px;height:${size}px;">
+      <svg viewBox="0 0 48 48" width="${size}" height="${size}" aria-hidden="true">
+        <path d="M4,10 L18,10 L22,14 L44,14 L44,38 L4,38 Z" fill="#f4a261" stroke="#e76f51" stroke-width="2"/>
+        <path d="M4,16 L44,16 L42,40 L2,40 Z" fill="#e9c46a" stroke="#d4a373" stroke-width="1.5"/>
+        <rect x="8" y="19" width="32" height="17" fill="#ffffff" opacity="0.28"/>
+      </svg>
+      <span class="xp-folder-badge">${emoji}</span>
+    </div>
+  `;
+}
+
 function renderDesktopApps() {
   const container = document.getElementById("desktop-apps-container");
   if (!container) return;
@@ -1192,13 +1205,11 @@ function renderDesktopApps() {
     iconEl.className = "desktop-icon";
     iconEl.tabIndex = 0;
     iconEl.dataset.folderId = folder.id;
-    iconEl.title = `${folder.name} (${appsCount} apps)\n${folder.description}`;
+    iconEl.title = `Pasta: ${folder.name} (${appsCount} apps)\n${folder.description}`;
 
     iconEl.innerHTML = `
-      <div class="icon-graphic">
-        <div class="app-badge-icon folder-desktop-icon">
-          <span>${folder.icon}</span>
-        </div>
+      <div class="icon-graphic icon-folder">
+        ${createFolderGraphicHtml(folder.icon, 42)}
       </div>
       <span class="icon-label">${folder.name}</span>
     `;
@@ -1303,7 +1314,7 @@ function renderExplorerProjects(folderId = currentExplorerFolder) {
         </div>
         <div class="card-main-content">
           <div class="proj-icon-wrapper folder-icon-wrapper">
-            <span class="proj-icon-glyph">${folder.icon}</span>
+            ${createFolderGraphicHtml(folder.icon, 44)}
           </div>
           <div class="proj-info">
             <div class="proj-title">${folder.name}</div>

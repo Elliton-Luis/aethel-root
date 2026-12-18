@@ -547,9 +547,21 @@ html, body {
   overflow: hidden;
 }
 
-.folder-desktop-icon {
-  background: linear-gradient(135deg, #fff8dc 0%, #f4c974 100%) !important;
-  border-color: #d4882a !important;
+.xp-folder-graphic {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.xp-folder-badge {
+  position: absolute;
+  bottom: 4px;
+  right: 2px;
+  font-size: 16px;
+  line-height: 1;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45));
+  pointer-events: none;
 }
 
 /* --------------------------------------------------------------------------
@@ -1092,8 +1104,9 @@ html, body {
 }
 
 .folder-icon-wrapper {
-  background: linear-gradient(135deg, #fff8dc 0%, #f4c974 100%);
-  border-color: #d49b38;
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
 }
 
 .card-main-content {
