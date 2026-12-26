@@ -195,7 +195,7 @@ const APPS = [
     url: "https://caoscracia.vercel.app/",
     slogan: "Vote nas regras e sobreviva ao caos",
     pitch: "FPS multiplayer P2P retrô no navegador, com estética low-poly, arsenal variado e votação de regras no meio da partida.",
-    badge: "🗳️ FPS Multiplayer",
+    badge: "📌 Fixado • FPS Multiplayer",
     rating: "5.0 ★★★★★",
     tag: "FPS & Multiplayer",
     icon: "💥",
@@ -273,7 +273,7 @@ const APPS = [
     url: "https://orbee-chat.vercel.app/",
     slogan: "Chamadas P2P leves, gratuitas e sem limite de tempo",
     pitch: "Chamadas de áudio, vídeo e compartilhamento de tela via WebRTC P2P Mesh com chat efêmero e aprovação por passe local.",
-    badge: "🎙️ WebRTC P2P",
+    badge: "📌 Fixado • WebRTC P2P",
     rating: "5.0 ★★★★★",
     tag: "Comunicação & Áudio/Vídeo",
     icon: "🛸",
@@ -392,7 +392,7 @@ const APP_FOLDERS = [
     icon: "🎮",
     description: "Estratégia, RPG, arena multiplayer, ação e terror retrô 3D.",
     appIds: [
-      "rex-mundi", "eclesia-rpg", "caoscracia", "voidkick",
+      "caoscracia", "rex-mundi", "eclesia-rpg", "voidkick",
       "potato-game", "stick-chaos", "sif-fight",
       "fut-sif", "velurio"
     ]
