@@ -4,7 +4,7 @@
  * ==========================================================================
  */
 
-// 1. Catálogo Completo dos 30 Aplicativos
+// 1. Catálogo Completo dos 29 Aplicativos
 const APPS = [
   {
     id: "blog-aletheia",
@@ -215,22 +215,9 @@ const APPS = [
     color: "#3a0ca3"
   },
   {
-    id: "caos-democracy",
-    title: "MÁ IDEIA",
-    exe: "maideia.exe",
-    url: "https://caosdemocracy.vercel.app/",
-    slogan: "Explore arenas minimalistas e entre no combate",
-    pitch: "Uma versão visual renovada com backgrounds minimalistas para arenas, plataformas e personagens.",
-    badge: "🧩 Arena Minimalista",
-    rating: "5.0 ★★★★★",
-    tag: "Shooter & Arena",
-    icon: "🏟️",
-    color: "#6d597a"
-  },
-  {
     id: "potato-game",
-    title: "Hot Potato",
-    exe: "hotpotato.exe",
+    title: "Potato Game",
+    exe: "potatogame.exe",
     url: "https://potatogame.vercel.app/",
     slogan: "Arenas insanas e partidas imprevisíveis",
     pitch: "Jogo de combate com novas arenas — Torres Neon, Pinball Turbo e Bunker Subterrâneo — além de modo de mapa aleatório.",
@@ -268,8 +255,8 @@ const APPS = [
   },
   {
     id: "fut-sif",
-    title: "Cabeça de Bola",
-    exe: "cabecadebola.exe",
+    title: "FUT SIF",
+    exe: "futsif.exe",
     url: "https://fut-sif.vercel.app/",
     slogan: "Monte seu duelo e desafie alguém online",
     pitch: "Futebol 1v1 online via P2P, com sala por código, link de convite e predição local para uma partida responsiva.",
@@ -406,7 +393,7 @@ const APP_FOLDERS = [
     description: "Estratégia, RPG, arena multiplayer, ação e terror retrô 3D.",
     appIds: [
       "rex-mundi", "eclesia-rpg", "caoscracia", "voidkick",
-      "caos-democracy", "potato-game", "stick-chaos", "sif-fight",
+      "potato-game", "stick-chaos", "sif-fight",
       "fut-sif", "velurio"
     ]
   },
@@ -1226,7 +1213,6 @@ const APP_FAVICONS = {
   "eclesia-rpg": "https://eclesia-rpg.vercel.app/favicon.svg",
   "caoscracia": "https://caoscracia.vercel.app/icon.svg",
   "voidkick": "https://voidkick.vercel.app/favicon.svg",
-  "caos-democracy": "https://caosdemocracy.vercel.app/favicon.svg",
   "potato-game": "https://potatogame.vercel.app/favicon.svg",
   "stick-chaos": "https://stick-chaos.vercel.app/favicon.svg",
   "sif-fight": "https://jujutsu-fight.vercel.app/favicon.svg",
@@ -2562,8 +2548,8 @@ function initTerminal() {
   const COMMANDS = {
     help: () => `Comandos do Aethel OS:
   <span class="term-highlight">help</span>          - Exibe esta mensagem
-  <span class="term-highlight">ls</span>            - Lista os 30 executáveis (.exe)
-  <span class="term-highlight">projects</span>      - Lista os 30 apps com links
+  <span class="term-highlight">ls</span>            - Lista os 29 executáveis (.exe)
+  <span class="term-highlight">projects</span>      - Lista os 29 apps com links
   <span class="term-highlight">open &lt;id&gt;</span>      - Abre app pelo ID ou nome
   <span class="term-highlight">music [pause|play]</span> - Controla o som 8-bit
   <span class="term-highlight">notepad</span>       - Abre o Bloco de Notas
