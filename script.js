@@ -4,7 +4,7 @@
  * ==========================================================================
  */
 
-// 1. Catálogo Completo dos 28 Aplicativos
+// 1. Catálogo Completo dos 30 Aplicativos
 const APPS = [
   {
     id: "blog-aletheia",
@@ -189,35 +189,35 @@ const APPS = [
     color: "#00b4d8"
   },
   {
-    id: "fps-game",
-    title: "FPS Game",
-    exe: "fpsgame.exe",
-    url: "https://fpsgame-ochre.vercel.app/",
-    slogan: "Entre na arena e dispute partidas frenéticas",
-    pitch: "Shooter multiplayer de ação rápida, com modos de jogo variados e armas especiais de cola e gravidade.",
-    badge: "🎯 Shooter em Destaque",
+    id: "caoscracia",
+    title: "Caoscracia",
+    exe: "caoscracia.exe",
+    url: "https://caoscracia.vercel.app/",
+    slogan: "Vote nas regras e sobreviva ao caos",
+    pitch: "FPS multiplayer P2P retrô no navegador, com estética low-poly, arsenal variado e votação de regras no meio da partida.",
+    badge: "🗳️ FPS Multiplayer",
     rating: "5.0 ★★★★★",
-    tag: "FPS & Ação",
-    icon: "🔫",
-    color: "#d62828"
-  },
-  {
-    id: "chaos-democracy",
-    title: "Chaos Democracy",
-    exe: "chaosdemocracy.exe",
-    url: "https://chaos-democracy.vercel.app/",
-    slogan: "Caos, estratégia e combate em uma só arena",
-    pitch: "Shooter de arena com modos variados e armas especiais que mudam o ritmo de cada confronto.",
-    badge: "⚡ Ação / Arena",
-    rating: "5.0 ★★★★★",
-    tag: "Shooter & Combate",
+    tag: "FPS & Multiplayer",
     icon: "💥",
     color: "#e76f51"
   },
   {
+    id: "voidkick",
+    title: "VOIDKICK",
+    exe: "voidkick.exe",
+    url: "https://voidkick.vercel.app/",
+    slogan: "Use o recuo das armas para voar sobre o vazio",
+    pitch: "Parkour 3D em primeira pessoa com baixa gravidade: atire para se impulsionar entre plataformas, em modos solo, infinito e corrida P2P.",
+    badge: "🚀 Parkour 3D",
+    rating: "5.0 ★★★★★",
+    tag: "FPS & Parkour",
+    icon: "🌌",
+    color: "#3a0ca3"
+  },
+  {
     id: "caos-democracy",
-    title: "Caos Democracy",
-    exe: "caosdemocracy.exe",
+    title: "MÁ IDEIA",
+    exe: "maideia.exe",
     url: "https://caosdemocracy.vercel.app/",
     slogan: "Explore arenas minimalistas e entre no combate",
     pitch: "Uma versão visual renovada com backgrounds minimalistas para arenas, plataformas e personagens.",
@@ -229,8 +229,8 @@ const APPS = [
   },
   {
     id: "potato-game",
-    title: "Potato Game",
-    exe: "potatogame.exe",
+    title: "Hot Potato",
+    exe: "hotpotato.exe",
     url: "https://potatogame.vercel.app/",
     slogan: "Arenas insanas e partidas imprevisíveis",
     pitch: "Jogo de combate com novas arenas — Torres Neon, Pinball Turbo e Bunker Subterrâneo — além de modo de mapa aleatório.",
@@ -241,15 +241,15 @@ const APPS = [
     color: "#f4a261"
   },
   {
-    id: "stick-game",
-    title: "Stick Game",
-    exe: "stickgame.exe",
-    url: "https://stick-game-weld.vercel.app/",
-    slogan: "Carregue o golpe e lance seus rivais para longe",
-    pitch: "Combate de personagens stick com martelo de mega-impacto carregável, aura de preparação e onda de choque.",
-    badge: "🔨 Mega Impacto",
+    id: "stick-chaos",
+    title: "Stick Chaos",
+    exe: "stickchaos.exe",
+    url: "https://stick-chaos.vercel.app/",
+    slogan: "Soque, apare e arremesse armas contra seus rivais",
+    pitch: "Luta multiplayer online em 2D com stickmans, física de ragdoll, armas, aparo e rodadas malucas com regras especiais.",
+    badge: "🥊 Luta Online",
     rating: "5.0 ★★★★★",
-    tag: "Combate & Física",
+    tag: "Luta & Física",
     icon: "🥊",
     color: "#457b9d"
   },
@@ -268,8 +268,8 @@ const APPS = [
   },
   {
     id: "fut-sif",
-    title: "FUT SIF",
-    exe: "futsif.exe",
+    title: "Cabeça de Bola",
+    exe: "cabecadebola.exe",
     url: "https://fut-sif.vercel.app/",
     slogan: "Monte seu duelo e desafie alguém online",
     pitch: "Futebol 1v1 online via P2P, com sala por código, link de convite e predição local para uma partida responsiva.",
@@ -309,7 +309,7 @@ const APPS = [
     id: "vidracaria",
     title: "Vidraçaria",
     exe: "vidracaria.exe",
-    url: "https://vidracaria-liart.vercel.app/",
+    url: "https://vidracaria-vendas.vercel.app/",
     slogan: "Orçamento, PDV, estoque e financeiro em um só lugar",
     pitch: "Sistema web offline-first para gestão completa de vidraçaria, com cálculo de área real, vendas e fluxo de caixa local.",
     badge: "🪟 Offline-First",
@@ -320,8 +320,8 @@ const APPS = [
   },
   {
     id: "doceria",
-    title: "Doceria",
-    exe: "doceria.exe",
+    title: "DoceEscala",
+    exe: "doceescala.exe",
     url: "https://doceria-gold.vercel.app/",
     slogan: "Precificação exata, metas e escala para sua produção",
     pitch: "Sistema simples e direto de precificação, controle de custos, definição de metas e escala comercial para docerias.",
@@ -369,6 +369,32 @@ const APPS = [
     tag: "Survival & Three.js",
     icon: "🔦",
     color: "#6d597a"
+  },
+  {
+    id: "cinova",
+    title: "Cinova",
+    exe: "cinova.exe",
+    url: "https://github.com/Elliton-Luis/cinova",
+    slogan: "Transforme roteiros em vídeos completos",
+    pitch: "Engine local que transforma roteiros em vídeos 2D com narração, trilha e legendas, nos formatos vertical e horizontal.",
+    badge: "🎬 Código no GitHub",
+    rating: "5.0 ★★★★★",
+    tag: "Vídeo & Automação",
+    icon: "🎬",
+    color: "#e4572e"
+  },
+  {
+    id: "veludo",
+    title: "Veludo",
+    exe: "veludo.exe",
+    url: "https://github.com/Elliton-Luis/veludo",
+    slogan: "Sua voz com qualidade de estúdio no terminal",
+    pitch: "Aplicativo de terminal para gravar e tratar voz, com medidor em tempo real, quatro perfis prontos e exportação em WAV e MP3.",
+    badge: "🎙️ Código no GitHub",
+    rating: "5.0 ★★★★★",
+    tag: "Áudio & Terminal",
+    icon: "🎙️",
+    color: "#8c1c3f"
   }
 ];
 
@@ -379,8 +405,8 @@ const APP_FOLDERS = [
     icon: "🎮",
     description: "Estratégia, RPG, arena multiplayer, ação e terror retrô 3D.",
     appIds: [
-      "rex-mundi", "eclesia-rpg", "fps-game", "chaos-democracy",
-      "caos-democracy", "potato-game", "stick-game", "sif-fight",
+      "rex-mundi", "eclesia-rpg", "caoscracia", "voidkick",
+      "caos-democracy", "potato-game", "stick-chaos", "sif-fight",
       "fut-sif", "velurio"
     ]
   },
@@ -398,10 +424,11 @@ const APP_FOLDERS = [
     id: "produtividade",
     name: "Produtividade & Negócios",
     icon: "💼",
-    description: "Comunicação P2P, OS, gestão comercial, finanças e automação.",
+    description: "Comunicação P2P, OS, gestão comercial, finanças, automação, vídeo e áudio.",
     appIds: [
       "orbee", "manda-os", "vidracaria", "doceria",
-      "atlas", "epifania-notas", "compasso-money", "momento-vita"
+      "atlas", "epifania-notas", "compasso-money", "momento-vita",
+      "cinova", "veludo"
     ]
   },
   {
@@ -1195,7 +1222,21 @@ const APP_FAVICONS = {
   "codice-quiz": "https://codice-quiz.vercel.app/img/cruz.jpg",
   "orbee": "https://orbee-chat.vercel.app/orbee-logo.svg",
   "manda-os": "https://manda-os.vercel.app/favicon.ico?favicon.38folom4sz_yx.ico",
-  "catedral-fatima": "https://catedral-fatima.vercel.app/icons/icon-192.png"
+  "catedral-fatima": "https://catedral-fatima.vercel.app/icons/icon-192.png",
+  "eclesia-rpg": "https://eclesia-rpg.vercel.app/favicon.svg",
+  "caoscracia": "https://caoscracia.vercel.app/icon.svg",
+  "voidkick": "https://voidkick.vercel.app/favicon.svg",
+  "caos-democracy": "https://caosdemocracy.vercel.app/favicon.svg",
+  "potato-game": "https://potatogame.vercel.app/favicon.svg",
+  "stick-chaos": "https://stick-chaos.vercel.app/favicon.svg",
+  "sif-fight": "https://jujutsu-fight.vercel.app/favicon.svg",
+  "fut-sif": "https://fut-sif.vercel.app/favicon.svg",
+  "velurio": "https://velurio.vercel.app/favicon.svg",
+  "vidracaria": "https://vidracaria-vendas.vercel.app/icon.svg",
+  "doceria": "https://doceria-gold.vercel.app/favicon.svg",
+  "atlas": "icons/atlas.svg",
+  "cinova": "icons/cinova.svg",
+  "veludo": "icons/veludo.svg"
 };
 
 function getAppFaviconUrl(app) {
@@ -1607,6 +1648,8 @@ function launchApp(app) {
 
   // Botão 2: Testar agora (embutido)
   if (btnTest) {
+    // O GitHub bloqueia a abertura dentro de iframe
+    btnTest.style.display = app.url.startsWith("https://github.com/") ? "none" : "";
     btnTest.onclick = () => {
       playRetroSound("click");
       if (boxView) boxView.classList.add("hidden");
@@ -2519,8 +2562,8 @@ function initTerminal() {
   const COMMANDS = {
     help: () => `Comandos do Aethel OS:
   <span class="term-highlight">help</span>          - Exibe esta mensagem
-  <span class="term-highlight">ls</span>            - Lista os 28 executáveis (.exe)
-  <span class="term-highlight">projects</span>      - Lista os 28 apps com links
+  <span class="term-highlight">ls</span>            - Lista os 30 executáveis (.exe)
+  <span class="term-highlight">projects</span>      - Lista os 30 apps com links
   <span class="term-highlight">open &lt;id&gt;</span>      - Abre app pelo ID ou nome
   <span class="term-highlight">music [pause|play]</span> - Controla o som 8-bit
   <span class="term-highlight">notepad</span>       - Abre o Bloco de Notas
